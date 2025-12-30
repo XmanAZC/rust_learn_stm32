@@ -15,8 +15,6 @@
             "args": [
                 "build",
                 "--release",
-                "--features",
-                "${config:rust-analyzer.cargo.features}"
             ],
             "problemMatcher": [
                 "$rustc",
@@ -37,8 +35,6 @@
             "command": "cargo",
             "args": [
                 "build",
-                "--features",
-                "${config:rust-analyzer.cargo.features}"
             ],
             "problemMatcher": [
                 "$rustc",
@@ -47,6 +43,15 @@
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "flash firmware",
+            "type": "process",
+            "dependsOn": "cargo_build_debug",
+            "command": "jlink-stm32",
+            "args": [
+                "target/thumbv7em-none-eabihf/debug/led",
+            ]
         }
     ]
 }

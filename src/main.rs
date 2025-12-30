@@ -4,7 +4,7 @@
 
 
 // Print panic message to probe console
-use panic_probe as _;
+use panic_rtt_target as _;
 
 
 use cortex_m_rt::entry;
@@ -13,9 +13,14 @@ use stm32f4xx_hal::{
     prelude::*,
 };
 
+mod rtt_logger;
+
+use log::{info, warn, error};
+
 #[allow(clippy::empty_loop)]
 #[entry]
 fn main() -> ! {
+    rtt_logger::init(log::LevelFilter::Debug);
     let dp = pac::Peripherals::take().unwrap();
     let cp = cortex_m::Peripherals::take().unwrap();
     let mut rcc = dp.RCC.constrain();
@@ -26,5 +31,6 @@ fn main() -> ! {
     loop {
         led1.toggle();
         delay.delay_ms(500_u32);
+        log::info!("LED toggled");
     }
 }

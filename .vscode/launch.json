@@ -1,83 +1,31 @@
 {
-    "version": "0.2.0",
     "configurations": [
         {
-            "preLaunchTask": "cargo_build_debug",
-            "type": "probe-rs-debug",
-            "request": "launch",
-            "name": "probe-rs-debugger",
-            // "server": "127.0.0.1:50001", // For connecting to an existing probe-rs-debugger process
-            "chip": "STM32F407IGTx",
             "cwd": "${workspaceFolder}",
-            "coreConfigs": [
-                {
-                    "programBinary": "target/thumbv7em-none-eabihf/debug/led",
-                    "coreIndex": 0,
-                    
-                    "svdFile": "stm32f407.svd",
-                    
-                    "rttEnabled": true,
-                    "rttChannelFormats": [
-                        {
-                            "dataFormat": "String",
-                            "channelNumber": 0,
-                            "showTimestamps": true
-                        }
-                    ],
-                },
-            ],
-            "runtimeExecutable": "probe-rs",
-            "runtimeArgs": ["dap-server"],
-            "flashingConfig": {
-              "flashingEnabled": true,
-              "haltAfterReset": false,
-              "formatOptions": {
-                "format": "elf" //!MODIFY (or remove). Valid values are: 'bin', 'hex', 'elf'(default), 'idf'
-              }
-            },
-            "connectUnderReset": false,
-            "consoleLogLevel": "Console" //Info, Debug
-            //"speed": 24000, //!MODIFY (or remove)
-            //"probe": "VID:PID:<Serial>", //!MODIFY (or remove)
-        },
-        {
-            "preLaunchTask": "cargo_build_release",
-            "type": "probe-rs-debug",
+            "preLaunchTask": "flash firmware",
+            "executable": "target/thumbv7em-none-eabihf/debug/led",
+            "name": "Debug with JLink",
             "request": "launch",
-            "name": "probe-rs-release",
-            // "server": "127.0.0.1:50001", // For connecting to an existing probe-rs-debugger process
-            "chip": "STM32F407IGTx",
-            "cwd": "${workspaceFolder}",
-            "coreConfigs": [
-                {
-                    "programBinary": "target/thumbv7em-none-eabihf/release/led",
-                    "coreIndex": 0,
-                    
-                    "svdFile": "stm32f407.svd",
-                    
-                    "rttEnabled": true,
-                    "rttChannelFormats": [
-                        {
-                            "dataFormat": "String",
-                            "channelNumber": 0,
-                            "showTimestamps": true
-                        }
-                    ],
-                },
-            ],
-            "runtimeExecutable": "probe-rs",
-            "runtimeArgs": ["dap-server"],
-            "flashingConfig": {
-              "flashingEnabled": true,
-              "haltAfterReset": false,
-              "formatOptions": {
-                "format": "elf" //!MODIFY (or remove). Valid values are: 'bin', 'hex', 'elf'(default), 'idf'
-              }
-            },
-            "connectUnderReset": false,
-            "consoleLogLevel": "Console" //Info, Debug
-            //"speed": 24000, //!MODIFY (or remove)
-            //"probe": "VID:PID:<Serial>", //!MODIFY (or remove)
-        },
+            "type": "cortex-debug",
+            "device": "stm32f407ig",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "none",
+            "servertype": "jlink",
+            "interface": "swd",
+            "rttConfig": {
+                "enabled": true,
+                "address": "auto",
+                "clearSearch": false,
+                "polling_interval": 20,
+                "rtt_start_retry": 2000,
+                "decoders": [
+                    {
+                        "label": "RTT Channel 0",
+                        "port": 0,
+                        "type": "console"
+                    }
+                ]
+            }
+        }
     ]
 }
